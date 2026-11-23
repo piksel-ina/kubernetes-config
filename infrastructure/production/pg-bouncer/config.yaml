@@ -20,7 +20,7 @@ data:
 
     # Interactive notebook ODC path (Jupyter kernels). Session mode preserves
     # session state across cells; bounded so it cannot drain the serving pool.
-    odc_interactive = host=db-endpoint.database.svc.cluster.local port=5432 dbname=odc pool_mode=session pool_size=30
+    odc_interactive = host=db-endpoint.database.svc.cluster.local port=5432 dbname=odc pool_mode=session pool_size=120
 
     # Argo batch indexing / maintenance. Deliberately generous so indexing runs
     # fast by bursting into spare capacity when serving pools are idle.
@@ -53,10 +53,10 @@ data:
     reserve_pool_size = 10
     reserve_pool_timeout = 3
 
-    # Hard per-process ceiling -> ~400 backends across 2 replicas, well under
-    # the RDS max_connections (~853). Lets odc_index burst into spare capacity
+    # Hard per-process ceiling -> ~500 backends across 2 replicas, well under
+    # the RDS max_connections (~901). Lets odc_index burst into spare capacity
     # while protecting the backend from runaway connection growth.
-    max_db_connections = 200
+    max_db_connections = 250
 
     # Queue briefly under burst instead of erroring; reclaim idle backends.
     query_wait_timeout = 120
