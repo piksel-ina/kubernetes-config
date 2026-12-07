@@ -52,7 +52,7 @@ spec:
     artifactRepository:
       archiveLogs: true
       s3:
-        bucket: "piksel-staging-argo-artifacts-dep"
+        bucket: "piksel-staging-argo-artifacts"
         region: ap-southeast-3
         endpoint: s3.ap-southeast-3.amazonaws.com
         keyFormat: "artifacts/{{workflow.namespace}}/{{workflow.name}}/{{pod.name}}"

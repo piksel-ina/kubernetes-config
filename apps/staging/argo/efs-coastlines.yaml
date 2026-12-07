@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-efs-coastlines-data-argo
+spec:
+  capacity:
+    storage: 1Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  csi:
+    driver: efs.csi.aws.com
+    volumeHandle: fs-01ee336c8673d11e9::fsap-03d673d83d4ed5bd3
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: efs-coastlines-data
+  namespace: argo-workflows
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: pv-efs-coastlines-data-argo
+  resources:
+    requests:
+      storage: 1Gi

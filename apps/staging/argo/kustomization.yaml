@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: argo-workflows
 resources:
   - ../../base/argo
+  - efs-coastlines.yaml
 patches:
   - path: argo-patch.yaml
     target:
