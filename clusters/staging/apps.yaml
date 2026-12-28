@@ -89,3 +89,13 @@ spec:
   prune: true
   wait: true
   timeout: 5m0s
+  patches:
+    - target:
+        kind: CronWorkflow
+        name: daily-satellite-all
+      patch: |-
+        - op: add
+          path: /spec/workflowSpec/arguments/parameters/-
+          value:
+            name: update-ows
+            value: "false"

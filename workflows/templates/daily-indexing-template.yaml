@@ -22,6 +22,8 @@ spec:
         parameters:
           - name: days-back
             value: "5"
+          - name: update-ows
+            value: "true"
       steps:
         - - name: sentinel-1rtc
             continueOn:
@@ -152,6 +154,7 @@ spec:
                   value: "refresh"
 
         - - name: ows-update
+            when: "{{inputs.parameters.update-ows}} == true"
             templateRef:
               name: ows-update
               template: ows-update
@@ -163,6 +166,7 @@ spec:
                   value: "686410905891.dkr.ecr.ap-southeast-3.amazonaws.com/inadc-ows:v20261228-1501"
 
         - - name: restart-ows
+            when: "{{inputs.parameters.update-ows}} == true"
             templateRef:
               name: ows-update
               template: restart-ows
