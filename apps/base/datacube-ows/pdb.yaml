@@ -1,0 +1,10 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: datacube-ows
+  namespace: open-datacube
+spec:
+  maxUnavailable: 25%
+  selector:
+    matchLabels:
+      app: datacube-ows

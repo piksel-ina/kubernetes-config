@@ -12,6 +12,7 @@ metadata:
     nginx.ingress.kubernetes.io/use-forwarded-headers: "false"
     nginx.ingress.kubernetes.io/compute-full-forwarded-for: "false"
     nginx.ingress.kubernetes.io/preserve-host: "false"
+    nginx.ingress.kubernetes.io/load-balance: "ewma"
     nginx.ingress.kubernetes.io/configuration-snippet: |
       if ($request_uri = "/healthz") {
         return 200 "ok\n";

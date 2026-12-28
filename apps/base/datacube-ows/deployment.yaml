@@ -9,7 +9,7 @@ metadata:
     app: datacube-ows
     component: web-service
 spec:
-  replicas: 6
+  replicas: 8
   selector:
     matchLabels:
       app: datacube-ows
@@ -56,23 +56,15 @@ spec:
 
           readinessProbe:
             httpGet:
-              path: /
+              path: /ping
               port: http
             initialDelaySeconds: 15
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 6
-          livenessProbe:
-            httpGet:
-              path: /
-              port: http
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
-            failureThreshold: 3
           startupProbe:
             httpGet:
-              path: /
+              path: /ping
               port: http
             initialDelaySeconds: 10
             periodSeconds: 5
@@ -110,7 +102,7 @@ spec:
             - name: VSI_CACHE
               value: "TRUE"
             - name: VSI_CACHE_SIZE
-              value: "536870912"
+              value: "134217728"
             - name: GDAL_HTTP_MERGE_CONSECUTIVE_RANGES
               value: "YES"
             - name: GDAL_DISABLE_READDIR_ON_OPEN
@@ -121,6 +113,8 @@ spec:
               value: "YES"
             - name: GDAL_HTTP_TCP_KEEPALIVE
               value: "YES"
+            - name: GDAL_CACHEMAX
+              value: "128"
 
           volumeMounts:
             - name: dshm
@@ -139,7 +133,6 @@ spec:
               cpu: "1500m"
               memory: "3Gi"
             limits:
-              cpu: "2500m"
               memory: "4Gi"
 
       volumes:
@@ -148,17 +141,18 @@ spec:
             medium: Memory
             sizeLimit: 2Gi
 
-      affinity:
-        podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                labelSelector:
-                  matchExpressions:
-                    - key: app
-                      operator: In
-                      values:
-                        - datacube-ows
-                topologyKey: kubernetes.io/hostname
+      topologySpreadConstraints:
+        - maxSkew: 2
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: datacube-ows
+        - maxSkew: 2
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: datacube-ows
 
       terminationGracePeriodSeconds: 60
