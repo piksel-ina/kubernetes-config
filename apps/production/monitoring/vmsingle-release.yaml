@@ -28,7 +28,7 @@ spec:
         enabled: true
         size: 10Gi
         storageClassName: gp3
-      retentionPeriod: "6"
+      retentionPeriod: "3"
       resources:
         requests:
           cpu: 500m
