@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terria
+spec:
+  template:
+    spec:
+      nodeSelector:
+        piksel/workload: services-spot
+      tolerations:
+        - key: piksel/workload
+          operator: Equal
+          value: services-spot
+          effect: NoSchedule

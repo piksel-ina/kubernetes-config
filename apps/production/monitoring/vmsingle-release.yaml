@@ -17,6 +17,13 @@ spec:
   interval: 5m
   values:
     server:
+      nodeSelector:
+        piksel/workload: services
+      tolerations:
+        - key: piksel/workload
+          operator: Equal
+          value: services
+          effect: NoSchedule
       persistentVolume:
         enabled: true
         size: 10Gi

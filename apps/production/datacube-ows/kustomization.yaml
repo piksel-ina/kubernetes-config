@@ -8,6 +8,10 @@ resources:
   - ingress.yaml
 
 patches:
+  - path: placement-patch.yaml
+    target:
+      kind: Deployment
+      name: datacube-ows
   - path: deployment-patch.yaml
     target:
       kind: Deployment

@@ -6,6 +6,11 @@ resources:
   - configs
 
 patches:
+  - path: placement-patch.yaml
+    target:
+      kind: HelmRelease
+      name: jupyterhub
+      namespace: jupyterhub
   - path: hub-patch.yaml
     target:
       kind: HelmRelease

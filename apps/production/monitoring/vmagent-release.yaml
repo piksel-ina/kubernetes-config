@@ -16,6 +16,13 @@ spec:
       interval: 5m
   interval: 5m
   values:
+    nodeSelector:
+      piksel/workload: services
+    tolerations:
+      - key: piksel/workload
+        operator: Equal
+        value: services
+        effect: NoSchedule
     remoteWrite:
       - url: "http://vmsingle-victoria-metrics-single-server:8428/api/v1/write"
 

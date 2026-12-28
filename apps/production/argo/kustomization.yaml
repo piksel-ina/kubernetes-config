@@ -4,6 +4,11 @@ namespace: argo-workflows
 resources:
   - ../../base/argo
 patches:
+  - path: placement-patch.yaml
+    target:
+      kind: HelmRelease
+      name: argo-workflows
+      namespace: argo-workflows
   - path: argo-patch.yaml
     target:
       kind: HelmRelease
