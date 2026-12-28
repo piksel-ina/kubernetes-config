@@ -9,7 +9,6 @@ metadata:
     app: datacube-ows
     component: web-service
 spec:
-  replicas: 8
   selector:
     matchLabels:
       app: datacube-ows
