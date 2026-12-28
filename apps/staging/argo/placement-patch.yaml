@@ -1,0 +1,22 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: argo-workflows
+spec:
+  values:
+    controller:
+      nodeSelector:
+        piksel/workload: services
+      tolerations:
+        - key: piksel/workload
+          operator: Equal
+          value: services
+          effect: NoSchedule
+    server:
+      nodeSelector:
+        piksel/workload: services
+      tolerations:
+        - key: piksel/workload
+          operator: Equal
+          value: services
+          effect: NoSchedule

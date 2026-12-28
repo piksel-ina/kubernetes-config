@@ -12,6 +12,10 @@ images:
     newTag: v20261014-1427
 
 patches:
+  - path: placement-patch.yaml
+    target:
+      kind: Deployment
+      name: datacube-ows
   - target:
       kind: Deployment
       name: datacube-ows

@@ -1,0 +1,32 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: jupyterhub
+spec:
+  values:
+    hub:
+      nodeSelector:
+        piksel/workload: services
+      tolerations:
+        - key: piksel/workload
+          operator: Equal
+          value: services
+          effect: NoSchedule
+    proxy:
+      chp:
+        nodeSelector:
+          piksel/workload: services
+        tolerations:
+          - key: piksel/workload
+            operator: Equal
+            value: services
+            effect: NoSchedule
+    scheduling:
+      userScheduler:
+        nodeSelector:
+          piksel/workload: services
+        tolerations:
+          - key: piksel/workload
+            operator: Equal
+            value: services
+            effect: NoSchedule

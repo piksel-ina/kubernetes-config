@@ -16,3 +16,8 @@ patches:
       kind: HelmRelease
       name: jupyterhub
       namespace: jupyterhub
+  - path: placement-patch.yaml
+    target:
+      kind: HelmRelease
+      name: jupyterhub
+      namespace: jupyterhub
