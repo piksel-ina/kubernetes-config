@@ -357,6 +357,37 @@
           }
         }
       ]
+    },
+    {
+      "id": "elevation-group",
+      "type": "group",
+      "name": "Elevasi",
+      "members": [
+        {
+          "id": "elevation-dtm-fabdem",
+          "type": "wms",
+          "name": "DTM 30 m (FABDEM v1.2)",
+          "url": "https://ows.staging.piksel.big.go.id/wms",
+          "layers": "fabdem_indonesia",
+          "description": "Ketinggian permukaan tanah tanpa pohon dan bangunan.\nSumber: FABDEM v1.2, University of Bristol.\n\nLisensi: CC BY-NC-SA 4.0 (non-komersial).\nFABDEM is produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+          "tileErrorHandlingOptions": {
+            "thresholdBeforeDisablingItem": 20,
+            "ignoreUnknownTileErrors": true
+          }
+        },
+        {
+          "id": "elevation-dsm-copernicus",
+          "type": "wms",
+          "name": "DSM 30 m (Copernicus GLO-30)",
+          "url": "https://ows.staging.piksel.big.go.id/wms",
+          "layers": "cop_dem_glo_30",
+          "description": "Ketinggian permukaan termasuk pohon dan bangunan.\nSumber: Copernicus DEM GLO-30.\n\n© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+          "tileErrorHandlingOptions": {
+            "thresholdBeforeDisablingItem": 20,
+            "ignoreUnknownTileErrors": true
+          }
+        }
+      ]
     }
   ],
   "viewerMode": "2d",
