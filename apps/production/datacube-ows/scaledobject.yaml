@@ -1,0 +1,38 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: datacube-ows
+  namespace: open-datacube
+spec:
+  scaleTargetRef:
+    name: datacube-ows
+  pollingInterval: 15
+  cooldownPeriod: 300
+  minReplicaCount: 8
+  maxReplicaCount: 24
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          selectPolicy: Max
+          policies:
+            - type: Percent
+              value: 100
+              periodSeconds: 15
+            - type: Pods
+              value: 4
+              periodSeconds: 15
+        scaleDown:
+          stabilizationWindowSeconds: 300
+          selectPolicy: Min
+          policies:
+            - type: Percent
+              value: 20
+              periodSeconds: 60
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://vmsingle-victoria-metrics-single-server.monitoring.svc:8428
+        query: sum(rate(nginx_ingress_controller_request_duration_seconds_sum{ingress="datacube-ows"}[1m]))
+        threshold: "2"
