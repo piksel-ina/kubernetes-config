@@ -130,10 +130,10 @@ spec:
 
           resources:
             requests:
-              cpu: "1500m"
-              memory: "3Gi"
+              cpu: "1"
+              memory: "2Gi"
             limits:
-              memory: "4Gi"
+              memory: "3Gi"
 
       volumes:
         - name: dshm
