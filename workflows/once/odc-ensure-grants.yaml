@@ -15,7 +15,7 @@ spec:
   templates:
     - name: odc-ensure-grants
       script:
-        image: 686410905891.dkr.ecr.ap-southeast-3.amazonaws.com/inadc-odc:v20261109-1538
+        image: 686410905891.dkr.ecr.ap-southeast-3.amazonaws.com/inadc-odc:v20261228-1321
         resources:
           requests:
             memory: 256Mi
